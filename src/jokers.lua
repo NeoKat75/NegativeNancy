@@ -1108,8 +1108,8 @@ SMODS.Joker {
     cost = 2,
     discovered = false,
     add_to_deck = function(self, card, from_debuff)
-        -- Equalize cost and sell value (doesn't account for editions...)
-        card.ability.extra_value = math.ceil(self.cost / 2)
+        -- Equalize cost and sell value
+        card.ability.extra_value = card.cost - card.sell_cost
         card:set_cost()
         -- Say a funny when obtained, say a special funny if it's a copy
         if next(SMODS.find_card("j_nancy_usefuljoker")) then
