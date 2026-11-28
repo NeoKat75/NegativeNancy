@@ -374,28 +374,22 @@ SMODS.Joker {
     rarity = 1,
     blueprint_compat = true,
     eternal_compat = false,
-    cost = 3,
+    cost = 2,
     discovered = false,
-    config = { extra = { limit = 25, reduction = 2 }, },
+    config = { extra = { price = 25, pricemult = 2 }, },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.limit, card.ability.extra.reduction } }
+        return { vars = { card.ability.extra.price * card.ability.extra.pricemult } }
     end,
     add_to_deck = function(self, card, from_debuff)
-        -- Set sell value to 0
-        card.ability.extra_value = -(math.floor(self.cost / 2))
+        -- Set sell value
+        card.ability.extra_value = -card.sell_cost - card.ability.extra.price
         card:set_cost()
     end,
     calculate = function(self, card, context)
         -- If selling card while blind req is over 5 chips and player has any money
-        if context.selling_self and G.GAME.blind.in_blind
-            and G.GAME.blind.chips > 5 and G.GAME.dollars > G.GAME.bankrupt_at
-        then
-            -- Calc available money and cap it at limit, spend money
-            local money = math.abs(G.GAME.bankrupt_at - G.GAME.dollars)
-            if money > card.ability.extra.limit then money = card.ability.extra.limit end
-            ease_dollars(-money)
+        if context.selling_self and G.GAME.blind.in_blind and G.GAME.blind.chips > 5 then
             -- Calc chip reduction and do it, wiggle blind
-            local chipmod = G.GAME.blind.chips * ((money * card.ability.extra.reduction) / 100)
+            local chipmod = G.GAME.blind.chips * ((card.ability.extra.price * card.ability.extra.pricemult) / 100)
             G.GAME.blind.chips = math.ceil(G.GAME.blind.chips - chipmod)
             G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
             NegaNancy.wiggle_blind()
