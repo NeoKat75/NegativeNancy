@@ -255,9 +255,11 @@ SMODS.Challenge {
     },
     config = { extra = "High Card" },
     apply = function(self)
-        G.GAME.hands['Five of a Kind'].visible = true
-        G.GAME.hands['Flush House'].visible = true
-        G.GAME.hands['Flush Five'].visible = true
+        -- For hands to be selectable by the challenge & for secret planets to spawn
+        for handname, _ in pairs(G.GAME.hands) do
+            G.GAME.hands[handname].visible = true
+            G.GAME.hands[handname].played = 1
+        end
         G.E_MANAGER:add_event(Event({
             func = function()
                 local _poker_hands = {}
