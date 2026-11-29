@@ -198,7 +198,8 @@ return {
             j_nancy_expiredcoupon = {
                 name = "Expired Coupon",
                 text = {
-                    "Sell this Joker to {C:attention}reduce",
+                    "While in a round, sell",
+                    "this Joker to {C:attention}reduce",
                     "the current Blind's",
                     "requirement by {C:attention}#1#%"
                 }

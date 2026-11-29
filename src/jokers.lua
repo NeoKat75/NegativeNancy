@@ -382,10 +382,21 @@ SMODS.Joker {
     end,
     add_to_deck = function(self, card, from_debuff)
         -- Set sell value
-        card.ability.extra_value = -card.sell_cost - card.ability.extra.price
+        card.ability.extra_value = -card.sell_cost
+        if G.GAME.blind.in_blind then card.ability.extra_value = card.ability.extra_value - card.ability.extra.price end
         card:set_cost()
     end,
     calculate = function(self, card, context)
+        -- Sell for free outside of blind
+        if context.round_eval then
+            card.ability.extra_value = card.ability.extra_value + card.ability.extra.price
+            card:set_cost()
+        end
+        -- Sell for a cost in blind
+        if context.setting_blind then
+            card.ability.extra_value = card.ability.extra_value - card.ability.extra.price
+            card:set_cost()
+        end
         -- If selling card while blind req is over 5 chips and player has any money
         if context.selling_self and G.GAME.blind.in_blind and G.GAME.blind.chips > 5 then
             -- Calc chip reduction and do it, wiggle blind
