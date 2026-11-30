@@ -144,17 +144,25 @@ SMODS.Challenge {
         if context.debuff_hand and context.check and G.GAME.hands
             and G.GAME.hands[context.scoring_name].played >= G.GAME.hands[context.scoring_name].level
         then
-            local deck
-            if G.deck and next(G.deck.cards) then
-                deck = G.deck.cards[1]
-            else
-                deck = G.deck
+            local facedown = false
+            if G.hand.highlighted then
+                for _, card in ipairs(G.hand.highlighted) do
+                    if card.facing == "back" then facedown = true; break end
+                end
             end
-            return {
-                debuff = true,
-                debuff_text = context.scoring_name.." cannot be played!",
-                debuff_source = deck
-            }
+            if not facedown then
+                local deck
+                if G.deck and next(G.deck.cards) then
+                    deck = G.deck.cards[1]
+                else
+                    deck = G.deck
+                end
+                return {
+                    debuff = true,
+                    debuff_text = context.scoring_name.." cannot be played!",
+                    debuff_source = deck
+                }
+            end
         end
         -- When playing hand, the amount played already went up
         if context.debuff_hand and not context.check and G.GAME.hands
@@ -220,7 +228,28 @@ SMODS.Challenge {
         { id = 'bl_mouth', type = 'blind' }, { id = 'bl_nancy_crowd', type = 'blind' }
     } },
     calculate = function(self, context)
-        if context.debuff_hand and context.scoring_name ~= "High Card" then
+        if context.debuff_hand and context.check and context.scoring_name ~= "High Card" then
+            local facedown = false
+            if G.hand.highlighted then
+                for _, card in ipairs(G.hand.highlighted) do
+                    if card.facing == "back" then facedown = true; break end
+                end
+            end
+            if not facedown then
+                local deck
+                if G.deck and next(G.deck.cards) then
+                    deck = G.deck.cards[1]
+                else
+                    deck = G.deck
+                end
+                return {
+                    debuff = true,
+                    debuff_text = "Only High Card is allowed!",
+                    debuff_source = deck
+                }
+            end
+        end
+        if context.debuff_hand and not context.check and context.scoring_name ~= "High Card" then
             local deck
             if G.deck and next(G.deck.cards) then
                 deck = G.deck.cards[1]
@@ -274,7 +303,28 @@ SMODS.Challenge {
         }))
     end,
     calculate = function(self, context)
-        if context.debuff_hand and context.scoring_name ~= self.config.extra then
+        if context.debuff_hand and context.check and context.scoring_name ~= self.config.extra then
+            local facedown = false
+            if G.hand.highlighted then
+                for _, card in ipairs(G.hand.highlighted) do
+                    if card.facing == "back" then facedown = true; break end
+                end
+            end
+            if not facedown then
+                local deck
+                if G.deck and next(G.deck.cards) then
+                    deck = G.deck.cards[1]
+                else
+                    deck = G.deck
+                end
+                return {
+                    debuff = true,
+                    debuff_text = "Only "..self.config.extra.." is allowed!",
+                    debuff_source = deck
+                }
+            end
+        end
+        if context.debuff_hand and not context.check and context.scoring_name ~= self.config.extra then
             local deck
             if G.deck and next(G.deck.cards) then
                 deck = G.deck.cards[1]
