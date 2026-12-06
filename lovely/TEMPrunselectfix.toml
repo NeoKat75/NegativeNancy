@@ -1,0 +1,46 @@
+[manifest]
+version = "0.1.0"
+priority = 0
+
+
+## Fix Run select crash 
+## DELETE when a smods update adds bugfix
+
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/utils/run_select.lua"]'
+pattern = '''
+vars = part.control.T_vars and parse_tooltip_vars(part.control.T_vars) or {}
+'''
+position = "at"
+payload = '''
+vars = part.control.T_vars and SMODS.parse_tooltip_vars(part.control.T_vars) or {}
+'''
+match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/utils.lua"]'
+pattern = '''
+local function parse_tooltip_vars(str, separator)
+'''
+position = "at"
+payload = '''
+function SMODS.parse_tooltip_vars(str, separator)
+'''
+match_indent = true
+
+
+[[patches]]
+[patches.pattern]
+target = '=[SMODS _ "src/utils.lua"]'
+pattern = '''
+T.vars = parse_tooltip_vars(part.control.T_vars)
+'''
+position = "at"
+payload = '''
+T.vars = SMODS.parse_tooltip_vars(part.control.T_vars)
+'''
+match_indent = true
