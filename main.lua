@@ -15,6 +15,10 @@ function NegaNancy.menu_cards()
 	}
 end
 
+NegaNancy.description_loc_vars = function()
+    return { background_colour = G.C.CLEAR, text_colour = G.C.WHITE, scale = 1.3 }
+end
+
 function NegaNancy.calculate(self, context)
     -- Use Booster Tags when entering shop
     if context.starting_shop and next(G.GAME.tags) then

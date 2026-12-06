@@ -498,17 +498,17 @@ return {
             nancy = {
                 name = "Negative Nancy",
                 text = {
-                    "{s:1.3}The {C:dark_edition,s:1.3}Negative Nancy{s:1.3} mod integrates {C:dark_edition,s:1.3}negative {C:attention,s:1.3}playing cards",
-                    "{s:1.3}into the game, adding a whole bunch of {C:green,s:1.3}new content",
-                    "{s:1.3}revolving around those very cards!",
-                    "{C:inactive,s:1.3}-----",
-                    "{s:1.3}Play around with new {C:blue,s:1.3}jokers{s:1.3}, {C:attention,s:1.3}decks{s:1.3} and {C:red,s:1.3}consumables{s:1.3};",
-                    "{s:1.3}take on the new {C:tarot,s:1.3}Challenges{s:1.3} and the devilish {C:nancy_emerald,s:1.3}Emerald Stake{s:1.3};",
-                    "{s:1.3}and hunt for the new {C:planet,s:1.3}achievements{s:1.3}.",
-                    "{C:inactive,s:1.3}-----",
-                    "{s:1.3}Special thanks for playtesting to:",
-                    "{C:legendary,s:1.3}harmonywoods{s:1.3}, {C:legendary,s:1.3}RadiationV2{s:1.3}, {C:legendary,s:1.3}lushabun{s:1.3}, {C:legendary,s:1.3}Dajko{s:1.3} and {C:legendary,s:1.3}stupid{s:1.3}!",
-                    "{s:1.3}And of course, {C:legendary,E:1,s:1.3}thank you{s:1.3} for playing my mod {C:red,s:1.3}<3"
+                    "The {C:edition}Negative Nancy{} mod integrates {C:edition}negative {C:attention}playing cards",
+                    "into the game, adding a whole bunch of {C:green}new content",
+                    "revolving around those very cards!",
+                    "{C:inactive}-----",
+                    "Play around with new {C:blue}jokers{s}, {C:attention}decks{} and {C:red}consumables{};",
+                    "take on the new {C:tarot}Challenges{} and the devilish {C:nancy_emerald}Emerald Stake{};",
+                    "and hunt for the new {C:planet}Achievements{}.",
+                    "{C:inactive}-----",
+                    "Special thanks for playtesting to:",
+                    "{C:tarot}harmonywoods{}, {C:tarot}RadiationV2{}, {C:tarot}lushabun{}, {C:tarot}Dajko{} and {C:tarot}stupid{}!",
+                    "And of course, {C:tarot,E:1}thank you{} for playing my mod {C:red}<3"
                 }
             }
         },
