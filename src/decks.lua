@@ -19,7 +19,9 @@ SMODS.Back {
     apply = function(self, back)
         G.E_MANAGER:add_event(Event({
             func = function()
-                SMODS.add_card{key = self.config.extra.joker, no_edition = true}
+                local nancy = SMODS.add_card{key = self.config.extra.joker, no_edition = true}
+                nancy.ability.extra_value = -nancy.sell_cost
+                nancy:set_cost()
                 play_sound('timpani')
                 return true
             end
