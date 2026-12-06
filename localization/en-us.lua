@@ -1,8 +1,8 @@
 return {
     descriptions = {
         Back = {
-            b_nancy_nancy = {
-                name = "Nancy Deck",
+            b_nancy_negative = {
+                name = "Negative Deck",
                 text = {
                     "Start run with",
                     "{C:dark_edition,T:j_nancy_negativenancy}#1#"
@@ -646,7 +646,7 @@ return {
             ach_nancy_inabind = { "Win against a Blind while", "having 5 Binding Jokers" },
             ach_nancy_initiation = "Become worthy of Initiation",
             ach_nancy_handsize = "Reach hand size 22",
-            ach_nancy_nancywin = { "Win a run with", "the Nancy Deck" },
+            ach_nancy_negativewin = { "Win a run with", "the Negative Deck" },
             ach_nancy_emeraldwin = { "Win a run on", "Emerald Stake difficulty" },
             ach_nancy_challengewin = { "Win a run in a", "Negative Nancy challenge" },
             ach_nancy_alldeckswin = { "Win a run with every", "Negative Nancy deck" },
@@ -660,7 +660,7 @@ return {
             ach_nancy_inabind = "In a Real Bind",
             ach_nancy_initiation = "The Elite Circles",
             ach_nancy_handsize = "Valued Handiwork",
-            ach_nancy_nancywin = "Nancy's Warm Welcome!",
+            ach_nancy_negativewin = "Nancy's Warm Welcome!",
             ach_nancy_emeraldwin = "The Crown Jewel",
             ach_nancy_challengewin = "Nancy's Rising Star",
             ach_nancy_alldeckswin = "Nancy's Pride and Joy",

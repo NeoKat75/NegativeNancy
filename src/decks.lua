@@ -6,9 +6,9 @@ SMODS.Atlas {
     py = 95
 }
 
--- Nancy Deck
+-- Negative Deck
 SMODS.Back {
-    key = "nancy",
+    key = "negative",
     atlas = "decks",
     pos = { x = 0, y = 0 },
     discovered = true,
@@ -49,10 +49,10 @@ SMODS.Back {
         end
     end,
     locked_loc_vars = function(self, info_queue, back)
-        return { vars = { localize{type = 'name_text', set = 'Back', key = 'b_nancy_nancy'} } }
+        return { vars = { localize{type = 'name_text', set = 'Back', key = 'b_nancy_negative'} } }
     end,
     check_for_unlock = function(self, args)
-        if args.type == 'win_deck' and get_deck_win_stake('b_nancy_nancy') > 0 then return true end
+        if args.type == 'win_deck' and get_deck_win_stake('b_nancy_negative') > 0 then return true end
         return false
     end
 }
@@ -104,10 +104,10 @@ SMODS.Back {
         end
     end,
     locked_loc_vars = function(self, info_queue, back)
-        return { vars = { localize{type = 'name_text', set = 'Back', key = 'b_nancy_nancy'} } }
+        return { vars = { localize{type = 'name_text', set = 'Back', key = 'b_nancy_negative'} } }
     end,
     check_for_unlock = function(self, args)
-        if args.type == 'win_deck' and get_deck_win_stake('b_nancy_nancy') > 0 then return true end
+        if args.type == 'win_deck' and get_deck_win_stake('b_nancy_negative') > 0 then return true end
         return false
     end
 }
