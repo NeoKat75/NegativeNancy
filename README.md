@@ -19,7 +19,7 @@ Found a bug or have feedback? Message me on Discord **@neokat** or create an [is
 
 Requires **Steamodded v26.1002.0** or newer: [Thunderstore](https://thunderstore.io/c/balatro/p/Steamodded/Steamodded/) | [GitHub](https://github.com/Steamodded/smods/releases/latest)
 
-Download **Negative Nancy** here: Thunderstore | [GitHub](https://github.com/NeoKat75/NegativeNancy/releases/latest)
+Download **Negative Nancy** here: [Thunderstore](https://thunderstore.io/c/balatro/p/NeoKat/NegativeNancy/) | [GitHub](https://github.com/NeoKat75/NegativeNancy/releases/latest)
 
 Recommended mods for better experience:
 - **Wide Hand** ([Thunderstore](https://thunderstore.io/c/balatro/p/vertopolkaLF/WideHand/) | [GitHub](https://github.com/vertopolkaLF/balatro-wide-hand-mod/releases/latest))
