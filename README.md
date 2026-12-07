@@ -13,6 +13,8 @@
 - 12 new **Achievements**
 - Consumables, Bosses, and **more**...!
 
+Found a bug or have feedback? Message me on Discord **@neokat** or create an [issue](https://github.com/NeoKat75/NegativeNancy/issues)!
+
 # Download
 
 Requires **Steamodded v26.1002.0** or newer: [Thunderstore](https://thunderstore.io/c/balatro/p/Steamodded/Steamodded/) | [GitHub](https://github.com/Steamodded/smods/releases/latest)
