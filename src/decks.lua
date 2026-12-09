@@ -191,15 +191,15 @@ SMODS.Back {
                 jokers = #G.jokers.cards - 1
             end
             --
-            G.GAME.selected_back.effect.config.extra.newpenalty = G.GAME.selected_back.effect.config.extra.hsize * math.floor(jokers / G.GAME.selected_back.effect.config.extra.jimbos)
-            if G.GAME.selected_back.effect.config.extra.newpenalty ~= G.GAME.selected_back.effect.config.extra.penalty then
-                local delta = -(G.GAME.selected_back.effect.config.extra.penalty - G.GAME.selected_back.effect.config.extra.newpenalty)
+            back.effect.config.extra.newpenalty = back.effect.config.extra.hsize * math.floor(jokers / back.effect.config.extra.jimbos)
+            if back.effect.config.extra.newpenalty ~= back.effect.config.extra.penalty then
+                local delta = -(back.effect.config.extra.penalty - back.effect.config.extra.newpenalty)
                 G.hand:change_size(delta)
-                G.GAME.selected_back.effect.config.extra.penalty = G.GAME.selected_back.effect.config.extra.newpenalty
+                back.effect.config.extra.penalty = back.effect.config.extra.newpenalty
             end
             --
         end
-        G.GAME.nancy_crumpledslots = G.GAME.starting_params.hand_size + G.hand.config.card_limits.mod
+        if G.hand then G.GAME.nancy_crumpledslots = G.GAME.starting_params.hand_size + G.hand.config.card_limits.mod end
     end,
     locked_loc_vars = function(self, info_queue, back)
         local other_name = localize('k_unknown')

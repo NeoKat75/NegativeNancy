@@ -14,7 +14,8 @@ self.children.area_uibox = UIBox{
 '''
 position = "before"
 payload = '''
-if G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' and self == G.jokers then
+local nancy_crumpled = G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' or (CardSleeves and G.GAME.selected_sleeve == 'sleeve_nancy_crumpled')
+if nancy_crumpled and self == G.jokers then
     card_count = not self.config.no_card_count and self ~= G.shop_vouchers and {n=G.UIT.R, config={align = self == G.jokers and 'cl' or self == G.hand and 'cm' or 'cr', padding = 0.03, no_fill = true}, nodes={
         {n=G.UIT.B, config={w = 0.1,h=0.1}},
         {n=G.UIT.T, config={text = 'Hand size: ', scale = 0.3, colour = G.C.WHITE}},
@@ -37,7 +38,8 @@ if self.ability.name == 'Riff-raff' and not (context.blueprint_card or self).get
 '''
 position = "at"
 payload = '''
-if self.ability.name == 'Riff-raff' and not (context.blueprint_card or self).getting_sliced and ((#G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit) or G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled') then
+local nancy_crumpled = G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' or (CardSleeves and G.GAME.selected_sleeve == 'sleeve_nancy_crumpled')
+if self.ability.name == 'Riff-raff' and not (context.blueprint_card or self).getting_sliced and ((#G.jokers.cards + G.GAME.joker_buffer < G.jokers.config.card_limit) or nancy_crumpled) then
 '''
 match_indent = true
 
@@ -49,7 +51,8 @@ local jokers_to_create = math.min(2, G.jokers.config.card_limit - (#G.jokers.car
 '''
 position = "after"
 payload = '''
-if G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' then jokers_to_create = 2 end
+local nancy_crumpled = G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' or (CardSleeves and G.GAME.selected_sleeve == 'sleeve_nancy_crumpled')
+if nancy_crumpled then jokers_to_create = 2 end
 '''
 match_indent = true
 
@@ -65,6 +68,7 @@ if G.jokers and #G.jokers.cards < G.jokers.config.card_limit then
 ''' 
 position = "at"
 payload = '''
-if (G.jokers and #G.jokers.cards < G.jokers.config.card_limit) or G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' then
+local nancy_crumpled = G.GAME.selected_back.effect.center.key == 'b_nancy_crumpled' or (CardSleeves and G.GAME.selected_sleeve == 'sleeve_nancy_crumpled')
+if (G.jokers and #G.jokers.cards < G.jokers.config.card_limit) or nancy_crumpled then
 '''
 match_indent = true

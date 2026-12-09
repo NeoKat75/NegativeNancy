@@ -136,9 +136,29 @@ CardSleeves.Sleeve {
             vars = { self.config.extra.money }
         else
             key = self.key
-            self.config = { joker_slot = -4, extra = { hsize = -1, jimbos = 2, penalty = 0, newpenalty = 0 } }
-            vars = { self.config.extra.hsize, self.config.extra.jimbos }
+            self.config = { joker_slot = -4 }
+            -- self.effect for compat with the deck calculate
+            self.effect = { config = { extra = { hsize = -1, jimbos = 2, penalty = 0, newpenalty = 0 } } }
+            vars = { self.effect.config.extra.hsize, self.effect.config.extra.jimbos }
         end
         return { key = key, vars = vars }
+    end,
+    apply = function(self, sleeve)
+        if self.get_current_deck_key() ~= "b_nancy_crumpled" then
+            CardSleeves.Sleeve.apply(sleeve)
+            local deck = SMODS.Back.obj_table["b_nancy_crumpled"]
+            deck.apply(deck, sleeve)
+        end
+    end,
+    calculate = function(self, sleeve, context)
+        if self.get_current_deck_key() ~= "b_nancy_crumpled" then
+            local deck = SMODS.Back.obj_table["b_nancy_crumpled"]
+            deck.calculate(deck, sleeve, context)
+        end
+    end,
+    calc_dollar_bonus = function(self, sleeve)
+        if self.get_current_deck_key() == "b_nancy_crumpled" and #G.jokers.cards > 0 then
+            return #G.jokers.cards * sleeve.config.extra.money
+        end
     end
 }
