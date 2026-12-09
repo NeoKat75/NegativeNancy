@@ -35,18 +35,17 @@ SMODS.Back {
     atlas = "decks",
     pos = { x = 1, y = 0 },
     unlocked = false,
-    config = { extra = { targets = {} } },
     calculate = function(self, back, context)
         if context.before then
-            G.GAME.selected_back.effect.config.extra.targets = {}
+            local targets = {}
             for _, _card in ipairs(context.full_hand) do
                 if not NegaNancy.isintable(context.scoring_hand, _card) then
                     _card.ability.nancy_tempest = true
-                    G.GAME.selected_back.effect.config.extra.targets[#G.GAME.selected_back.effect.config.extra.targets+1] = _card
+                    targets[#targets+1] = _card
                 end
             end
-            if next(G.GAME.selected_back.effect.config.extra.targets) then
-                NegaNancy.discard_from_unscored(G.GAME.selected_back.effect.config.extra.targets)
+            if next(targets) then
+                NegaNancy.discard_from_unscored(targets)
             end
         end
     end,

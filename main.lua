@@ -78,3 +78,5 @@ assert(SMODS.load_file("src/challenges.lua"))()
 assert(SMODS.load_file("src/achievements.lua"))()
 
 assert(SMODS.load_file("src/quips.lua"))()
+
+if CardSleeves then assert(SMODS.load_file("src/sleeves.lua"))() end

@@ -513,6 +513,84 @@ return {
             }
         },
         Planet={},
+        Sleeve = {
+            sleeve_nancy_negative = {
+                name = "Negative Sleeve",
+                text = {
+                    "Start run with",
+                    "{C:dark_edition,T:j_nancy_negativenancy}#1#"
+                }
+            },
+            sleeve_nancy_negative_alt = {
+                name = "Negative Sleeve",
+                text = {
+                    "Start run with the",
+                    "{C:dark_edition,T:v_nancy_scarf}#1#{} voucher"
+                }
+            },
+            sleeve_nancy_tempest = {
+                name = "Tempest Sleeve",
+                text = {
+                    "Unscored cards are",
+                    "{C:red}discarded{} when played"
+                }
+            },
+            sleeve_nancy_tempest_alt = {
+                name = "Tempest Sleeve",
+                text = {
+                    "Scored cards are",
+                    "{C:red}discarded{} after played"
+                }
+            },
+            sleeve_nancy_hoarder = {
+                name = "Hoarder Sleeve",
+                text = {
+                    "After defeating",
+                    "each {C:attention}Boss Blind{}, a",
+                    "random Joker becomes",
+                    "{C:dark_edition,T_set:Edition,T:e_negative}Negative{} & {V:1,T_set:Other,T_vars:3,T:rental}Rental"
+                }
+            },
+            sleeve_nancy_hoarder_alt = {
+                name = "Hoarder Sleeve",
+                text = {
+                    "Add {C:money}$#1#{} of {C:attention}sell value",
+                    "to all {V:1,T_set:Other,T_vars:3,T:rental}Rental{} {C:attention}Jokers",
+                    "at end of round"
+                }
+            },
+            sleeve_nancy_chaotic = {
+                name = "Chaotic Sleeve",
+                text = {
+                    "All card {C:enhanced,T:nancy_modifiers}modifiers{} in",
+                    "deck are {C:green}randomized",
+                    "{C:red}X#1#{} base Blind size"
+                }
+            },
+            sleeve_nancy_chaotic_alt = {
+                name = "Chaotic Sleeve",
+                text = {
+                    "Start with {C:green}twice{} as",
+                    "many card {C:enhanced,T:nancy_modifiers}modifiers"
+                }
+            },
+            sleeve_nancy_crumpled = {
+                name = "Crumpled Sleeve",
+                text = {
+                    "{C:legendary,E:1}Unlimited{} Joker slots",
+                    "{C:red}#1#{} hand size for",
+                    "every {C:attention}#2#{} Jokers owned"
+                }
+            },
+            sleeve_nancy_crumpled_alt = {
+                name = "Crumpled Sleeve",
+                text = {
+                    "Earn {C:money}$#1#{} for",
+                    "each owned {C:attention}Joker",
+                    "at end of round"
+                }
+            }
+        },
         Spectral = {
             c_nancy_flood = {
                 name = "Flood",

@@ -1,0 +1,118 @@
+-- Sleeve atlas
+SMODS.Atlas {
+    key = "sleeves",
+    path = "sleeves.png",
+    px = 73,
+    py = 95
+}
+
+CardSleeves.Sleeve {
+    key = "negative",
+    atlas = "sleeves",
+    pos = { x = 0, y = 0 },
+    unlocked = true,
+    loc_vars = function(self)
+        local key, vars
+        if self.get_current_deck_key() == "b_nancy_negative" then
+            key = self.key.."_alt"
+            self.config = { voucher = "v_nancy_scarf" }
+            vars = { localize{type = 'name_text', key = self.config.voucher, set = 'Voucher'} }
+        else
+            key = self.key
+            self.config = { extra = { joker = "j_nancy_negativenancy"} }
+            vars = { localize{type = 'name_text', key = self.config.extra.joker, set = 'Joker'} }
+        end
+        return { key = key, vars = vars }
+    end,
+    apply = function(self, sleeve)
+        if self.get_current_deck_key() == "b_nancy_negative" then
+            CardSleeves.Sleeve.apply(sleeve)
+        else
+            local deck = SMODS.Back.obj_table["b_nancy_negative"]
+            deck.apply(deck, sleeve)
+        end
+    end
+}
+
+CardSleeves.Sleeve {
+    key = "tempest",
+    atlas = "sleeves",
+    pos = { x = 1, y = 0 },
+    unlocked = false,
+    unlock_condition = { deck = "b_nancy_negative", stake = "stake_white" },
+    loc_vars = function(self)
+        local key
+        if self.get_current_deck_key() == "b_nancy_tempest" then
+            key = self.key.."_alt"
+        else
+            key = self.key
+        end
+        return { key = key }
+    end,
+    calculate = function(self, sleeve, context)
+        if self.get_current_deck_key() ~= "b_nancy_tempest" then
+            local deck = SMODS.Back.obj_table["b_nancy_tempest"]
+            deck.calculate(deck, sleeve, context)
+        end
+    end
+}
+
+CardSleeves.Sleeve {
+    key = "hoarder",
+    atlas = "sleeves",
+    pos = { x = 2, y = 0 },
+    unlocked = false,
+    unlock_condition = { deck = "b_nancy_negative", stake = "stake_white" },
+    loc_vars = function(self)
+        local key, vars
+        if self.get_current_deck_key() == "b_nancy_hoarder" then
+            key = self.key.."_alt"
+            self.config = { extra = { value = 1 } }
+            vars = { self.config.extra.value, colours = { G.C.RENTAL } }
+        else
+            key = self.key
+            vars = { colours = { G.C.RENTAL } }
+        end
+        return { key = key, vars = vars }
+    end
+}
+
+CardSleeves.Sleeve {
+    key = "chaotic",
+    atlas = "sleeves",
+    pos = { x = 3, y = 0 },
+    unlocked = false,
+    unlock_condition = { deck = "b_nancy_hoarder", stake = "stake_white" },
+    loc_vars = function(self)
+        local key, vars
+        if self.get_current_deck_key() == "b_nancy_chaotic" then
+            key = self.key.."_alt"
+        else
+            key = self.key
+            self.config = { ante_scaling = 2 }
+            vars = { self.config.ante_scaling }
+        end
+        return { key = key, vars = vars }
+    end
+}
+
+CardSleeves.Sleeve {
+    key = "crumpled",
+    atlas = "sleeves",
+    pos = { x = 4, y = 0 },
+    unlocked = false,
+    unlock_condition = { deck = "b_nancy_hoarder", stake = "stake_white" },
+    loc_vars = function(self)
+        local key, vars
+        if self.get_current_deck_key() == "b_nancy_crumpled" then
+            key = self.key.."_alt"
+            self.config = { extra = { money = 2 } }
+            vars = { self.config.extra.money }
+        else
+            key = self.key
+            self.config = { joker_slot = -4, extra = { hsize = -1, jimbos = 2, penalty = 0, newpenalty = 0 } }
+            vars = { self.config.extra.hsize, self.config.extra.jimbos }
+        end
+        return { key = key, vars = vars }
+    end
+}

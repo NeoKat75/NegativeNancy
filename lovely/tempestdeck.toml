@@ -21,7 +21,7 @@ if (not v.shattered) and (not v.destroyed) and (not v.ability.nancy_tempest) the
     draw_card(G.play,G.discard, it*100/play_count,'down', false, v)
     it = it + 1
 end
-if v.ability.nancy_tempest then v.ability.nancy_tempest = nil end
+v.ability.nancy_tempest = nil
 '''
 match_indent = true
 
@@ -43,6 +43,33 @@ if next(G.hand.highlighted) then
     text,disp_text = G.FUNCS.get_poker_hand_info(G.hand.highlighted)
 else
     text,disp_text = G.FUNCS.get_poker_hand_info(context.full_hand)
+end
+'''
+match_indent = true
+
+
+## Tempest Sleeve
+
+
+[[patches]]
+[patches.pattern]
+target = 'functions/state_events.lua'
+pattern = '''
+G.FUNCS.draw_from_play_to_discard()
+'''
+position = "at"
+payload = '''
+if CardSleeves and G.GAME.selected_back.effect.center.key == "b_nancy_tempest" and G.GAME.selected_sleeve == "sleeve_nancy_tempest" then
+    local targets = {}
+    for _, _card in ipairs(G.play.cards) do
+        if not _card.ability.nancy_tempest then
+            targets[#targets+1] = _card
+        end
+        _card.ability.nancy_tempest = nil
+    end
+    if next(targets) then NegaNancy.discard_from_unscored(targets) end
+else
+    G.FUNCS.draw_from_play_to_discard()
 end
 '''
 match_indent = true
