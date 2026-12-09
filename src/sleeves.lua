@@ -50,6 +50,7 @@ CardSleeves.Sleeve {
         return { key = key }
     end,
     calculate = function(self, sleeve, context)
+        -- Deck+sleeve func in lovely patch
         if self.get_current_deck_key() ~= "b_nancy_tempest" then
             local deck = SMODS.Back.obj_table["b_nancy_tempest"]
             deck.calculate(deck, sleeve, context)
@@ -74,6 +75,24 @@ CardSleeves.Sleeve {
             vars = { colours = { G.C.RENTAL } }
         end
         return { key = key, vars = vars }
+    end,
+    calculate = function(self, sleeve, context)
+        if self.get_current_deck_key() == "b_nancy_hoarder" then
+            if context.end_of_round and context.game_over == false and context.main_eval then
+                local yes = false
+                for _, joker in ipairs(G.jokers.cards) do
+                    if joker.ability.rental and joker.set_cost then
+                        yes = true
+                        joker.ability.extra_value = (joker.ability.extra_value or 0) + sleeve.config.extra.value
+                        joker:set_cost()
+                    end
+                end
+                if yes then return { message = localize('k_val_up'), colour = G.C.MONEY } end
+            end
+        else
+            local deck = SMODS.Back.obj_table["b_nancy_hoarder"]
+            deck.calculate(deck, sleeve, context)
+        end
     end
 }
 
