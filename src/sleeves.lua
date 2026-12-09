@@ -112,6 +112,13 @@ CardSleeves.Sleeve {
             vars = { self.config.ante_scaling }
         end
         return { key = key, vars = vars }
+    end,
+    apply = function(self, sleeve)
+        local deck = SMODS.Back.obj_table["b_nancy_chaotic"]
+        deck.apply(deck, sleeve)
+        if self.get_current_deck_key() ~= "b_nancy_chaotic" then
+            CardSleeves.Sleeve.apply(sleeve)
+        end
     end
 }
 
