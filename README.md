@@ -11,6 +11,7 @@
 - New **Emerald Stake**
 - 10 new **Challenges**
 - 12 new **Achievements**
+- 5 new **Card Sleeves** with the Card Sleeves mod
 - Consumables, Bosses, and **more**...!
 
 Found a bug or have feedback? Message me on Discord **@neokat** or create an [issue](https://github.com/NeoKat75/NegativeNancy/issues)!
@@ -20,6 +21,8 @@ Found a bug or have feedback? Message me on Discord **@neokat** or create an [is
 Requires **Steamodded v26.1002.0** or newer: [Thunderstore](https://thunderstore.io/c/balatro/p/Steamodded/Steamodded/) | [GitHub](https://github.com/Steamodded/smods/releases/latest)
 
 Download **Negative Nancy** here: [Thunderstore](https://thunderstore.io/c/balatro/p/NeoKat/NegativeNancy/) | [GitHub](https://github.com/NeoKat75/NegativeNancy/releases/latest)
+
+To play with this mod's Card Sleeves, download **Card Sleeves** here: [GitHub](https://github.com/larswijn/CardSleeves/releases)
 
 Recommended mods for better experience:
 - **Wide Hand** ([Thunderstore](https://thunderstore.io/c/balatro/p/vertopolkaLF/WideHand/) | [GitHub](https://github.com/vertopolkaLF/balatro-wide-hand-mod/releases/latest))
