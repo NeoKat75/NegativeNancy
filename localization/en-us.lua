@@ -512,7 +512,22 @@ return {
                 }
             }
         },
-        Planet={},
+        Planet = {
+            c_nancy_comet = {
+                name = "Comet",
+                text = {
+                    "{C:green}#1# in #2#{} chance to level up",
+                    "your most played {C:attention}poker hand",
+                    "{C:inactive}(Currently {V:1}lvl.#3# {C:attention}#4#{C:inactive})"
+                }
+            },
+            c_nancy_asteroid = {
+                name = "Asteroid",
+                text = {
+                    "ewewe"
+                }
+            }
+        },
         Sleeve = {
             sleeve_nancy_negative = {
                 name = "Negative Sleeve",
@@ -778,6 +793,7 @@ return {
         },
         collabs={},
         dictionary = {
+            nancy_celestialbadge = "Celestial",
             nancy_notarget = "No Target!",
             nancy_exposed = "Exposed!",
             nancy_raritytag = "+1 Rarity Tag",

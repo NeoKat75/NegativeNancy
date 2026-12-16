@@ -451,3 +451,84 @@ SMODS.Consumable {
         return false
     end
 }
+
+----- UPDATE 1 -----
+
+SMODS.Consumable {
+    key = "comet",
+    set = "Planet",
+    cost = 3,
+    discovered = false,
+    pos = { x = 0, y = 2 },
+    atlas = "consumables",
+    config = { extra = { odds = 2 } },
+    loc_vars = function(self, info_queue, card)
+        local hand = "High Card"
+        local played = 0
+        for handname, values in pairs(G.GAME.hands) do
+            if values.played > played and SMODS.is_poker_hand_visible(handname) then
+                hand = handname
+                played = values.played
+            end
+        end
+        local num, denom = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'nancy_comet')
+        return { vars = {
+            num, denom,
+            G.GAME.hands[hand].level,
+            localize(hand, 'poker_hands'),
+            colours = { (G.GAME.hands[hand].level == 1 and G.C.UI.TEXT_INACTIVE or G.C.HAND_LEVELS[math.min(7, G.GAME.hands[hand].level)]) }
+        } }
+    end,
+    use = function(self, card, area, copier)
+        if SMODS.pseudorandom_probability(card, 'nancy_comet', 1, card.ability.extra.odds) then
+            local hand = "High Card"
+            local played = 0
+            for handname, values in pairs(G.GAME.hands) do
+                if values.played > played and SMODS.is_poker_hand_visible(handname) then
+                    hand = handname
+                    played = values.played
+                end
+            end
+            SMODS.upgrade_poker_hands{hands = {hand}, level_up = 1, from = card}
+        else
+            -- From VRemade Wheel of Fortune
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.4,
+                func = function()
+                    attention_text({
+                        text = localize('k_nope_ex'),
+                        scale = 1.3,
+                        hold = 1.4,
+                        major = card,
+                        backdrop_colour = G.C.SECONDARY_SET.Planet,
+                        align = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and
+                            'tm' or 'cm',
+                        offset = { x = 0, y = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and -0.2 or 0 },
+                        silent = true
+                    })
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.06 * G.SETTINGS.GAMESPEED,
+                        blockable = false,
+                        blocking = false,
+                        func = function()
+                            play_sound('tarot2', 0.76, 0.4)
+                            return true
+                        end
+                    }))
+                    play_sound('tarot2', 1, 0.4)
+                    card:juice_up(0.3, 0.5)
+                    return true
+                end
+            }))
+        end
+    end,
+    can_use = function(self, card)
+        return true
+    end,
+    set_card_type_badge = function(self, card, badges)
+        badges[#badges + 1] = create_badge(localize('nancy_celestialbadge'),
+        get_type_colour(card.config.center or card.config, card), SMODS.ConsumableTypes.Planet.text_colour, 1.2)
+    end
+}
