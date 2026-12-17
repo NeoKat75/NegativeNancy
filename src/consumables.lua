@@ -463,14 +463,7 @@ SMODS.Consumable {
     atlas = "consumables",
     config = { extra = { odds = 2 } },
     loc_vars = function(self, info_queue, card)
-        local hand = "High Card"
-        local played = 0
-        for handname, values in pairs(G.GAME.hands) do
-            if values.played > played and SMODS.is_poker_hand_visible(handname) then
-                hand = handname
-                played = values.played
-            end
-        end
+        local hand = NegaNancy.get_most_played_hand()
         local num, denom = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'nancy_comet')
         return { vars = {
             num, denom,
@@ -481,14 +474,7 @@ SMODS.Consumable {
     end,
     use = function(self, card, area, copier)
         if SMODS.pseudorandom_probability(card, 'nancy_comet', 1, card.ability.extra.odds) then
-            local hand = "High Card"
-            local played = 0
-            for handname, values in pairs(G.GAME.hands) do
-                if values.played > played and SMODS.is_poker_hand_visible(handname) then
-                    hand = handname
-                    played = values.played
-                end
-            end
+            local hand = NegaNancy.get_most_played_hand()
             SMODS.upgrade_poker_hands{hands = {hand}, level_up = 1, from = card}
         else
             -- From VRemade Wheel of Fortune
@@ -526,6 +512,48 @@ SMODS.Consumable {
     end,
     can_use = function(self, card)
         return true
+    end,
+    set_card_type_badge = function(self, card, badges)
+        badges[#badges + 1] = create_badge(localize('nancy_celestialbadge'),
+        get_type_colour(card.config.center or card.config, card), SMODS.ConsumableTypes.Planet.text_colour, 1.2)
+    end
+}
+
+SMODS.Consumable {
+    key = "asteroid",
+    set = "Planet",
+    cost = 3,
+    discovered = false,
+    pos = { x = 1, y = 2 },
+    atlas = "consumables",
+    config = { extra = { money = 10 } },
+    loc_vars = function(self, info_queue, card)
+        local hand = NegaNancy.get_most_played_hand()
+        return { vars = {
+            card.ability.extra.money,
+            G.GAME.hands[hand].level,
+            localize(hand, 'poker_hands'),
+            colours = { (G.GAME.hands[hand].level == 1 and G.C.UI.TEXT_INACTIVE or G.C.HAND_LEVELS[math.min(7, G.GAME.hands[hand].level)]) }
+        } }
+    end,
+    use = function(self, card, area, copier)
+        local hand = NegaNancy.get_most_played_hand()
+        SMODS.upgrade_poker_hands{hands = {hand}, level_up = -1, from = card}
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
+            func = function()
+                play_sound('timpani')
+                card:juice_up(0.3, 0.5)
+                ease_dollars(card.ability.extra.money, true)
+                return true
+            end
+        }))
+        delay(0.6)
+    end,
+    can_use = function(self, card)
+        local hand = NegaNancy.get_most_played_hand()
+        return G.GAME.hands[hand].level > 1
     end,
     set_card_type_badge = function(self, card, badges)
         badges[#badges + 1] = create_badge(localize('nancy_celestialbadge'),

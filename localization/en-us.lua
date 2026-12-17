@@ -524,7 +524,9 @@ return {
             c_nancy_asteroid = {
                 name = "Asteroid",
                 text = {
-                    "ewewe"
+                    "Earn {C:money}$#1#{} and level {C:red}down",
+                    "your most played {C:attention}poker hand",
+                    "{C:inactive}(Currently {V:1}lvl.#2# {C:attention}#3#{C:inactive})"
                 }
             }
         },

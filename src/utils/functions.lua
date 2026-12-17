@@ -1,5 +1,18 @@
 ---@diagnostic disable: need-check-nil
 
+---- Returns the most played poker hand this run & amount played
+function NegaNancy.get_most_played_hand()
+    local hand = "High Card"
+    local played = 0
+    for handname, values in pairs(G.GAME.hands) do
+        if values.played > played and SMODS.is_poker_hand_visible(handname) then
+            hand = handname
+            played = values.played
+        end
+    end
+    return hand, played
+end
+
 ---@param targets table table of cards
 ---- Tempest Deck functionality (modified vanilla discard function)
 function NegaNancy.discard_from_unscored(targets)
