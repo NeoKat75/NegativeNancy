@@ -730,6 +730,15 @@ return {
                         "free {C:attention}Booster Tag"
                     }
                 }
+            },
+            c_nancy_sinker = {
+                name = "The Sinker",
+                text = {
+                    "{C:green}#1# in Rank{} chance to apply",
+                    "{C:dark_edition}Foil{}, {C:dark_edition}Holographic{} or {C:dark_edition}Polychrome",
+                    "to {C:attention}#2#{} selected card in hand",
+                    "{C:inactive}(Currently: {C:green}#3#{C:inactive})"
+                }
             }
         },
         Voucher = {
@@ -795,6 +804,9 @@ return {
         },
         collabs={},
         dictionary = {
+            nancy_sinker_in = " in ",
+            nancy_sinker_nocard = "No card",
+            nancy_sinker_norank = "No rank",
             nancy_celestialbadge = "Celestial",
             nancy_notarget = "No Target!",
             nancy_exposed = "Exposed!",

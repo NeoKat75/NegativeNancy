@@ -454,6 +454,7 @@ SMODS.Consumable {
 
 ----- UPDATE 1 -----
 
+-- Comet
 SMODS.Consumable {
     key = "comet",
     set = "Planet",
@@ -519,6 +520,7 @@ SMODS.Consumable {
     end
 }
 
+-- Asteroid
 SMODS.Consumable {
     key = "asteroid",
     set = "Planet",
@@ -558,5 +560,84 @@ SMODS.Consumable {
     set_card_type_badge = function(self, card, badges)
         badges[#badges + 1] = create_badge(localize('nancy_celestialbadge'),
         get_type_colour(card.config.center or card.config, card), SMODS.ConsumableTypes.Planet.text_colour, 1.2)
+    end
+}
+
+-- The Sinker
+SMODS.Consumable {
+    key = 'sinker',
+    set = 'Tarot',
+    discovered = false,
+    atlas = "consumables",
+    pos = { x = 3, y = 0 },
+    config = { extra = { max_highlighted = 1, odds = 2 } },
+    loc_vars = function(self, info_queue, card)
+        info_queue[#info_queue + 1] = G.P_CENTERS.e_foil
+        info_queue[#info_queue + 1] = G.P_CENTERS.e_holo
+        info_queue[#info_queue + 1] = G.P_CENTERS.e_polychrome
+        local num, denom = SMODS.get_probability_vars(card, card.ability.extra.odds, 1, 'nancy_sinker')
+        local display = "i like men"
+        if G.hand and #G.hand.highlighted == card.ability.extra.max_highlighted then
+            if SMODS.has_no_rank(G.hand.highlighted[1]) then
+                display = localize('nancy_sinker_norank')
+            else
+                num, denom = SMODS.get_probability_vars(card, card.ability.extra.odds, G.hand.highlighted[1]:get_id(), 'nancy_sinker')
+                display = num..localize('nancy_sinker_in')..denom
+            end
+        else
+            display = localize('nancy_sinker_nocard')
+        end
+        return { vars = { num, card.ability.extra.max_highlighted, display } }
+    end,
+    use = function(self, card, area, copier)
+        if SMODS.pseudorandom_probability(card, 'nancy_sinker', card.ability.extra.odds, G.hand.highlighted[1]:get_id()) then
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.4,
+                func = function()
+                    card:juice_up(0.3, 0.5)
+                    local edition = SMODS.poll_edition{key = "nancy_sinker", guaranteed = true, no_negative = true, options = {'e_foil', 'e_holo', 'e_polychrome'}}
+                    G.hand.highlighted[1]:set_edition(edition, true)
+                    return true
+                end
+            }))
+            delay(0.6)
+        else
+            -- From VRemade Wheel of Fortune
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.4,
+                func = function()
+                    attention_text({
+                        text = localize('k_nope_ex'),
+                        scale = 1.3,
+                        hold = 1.4,
+                        major = card,
+                        backdrop_colour = G.C.SECONDARY_SET.Tarot,
+                        align = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and
+                            'tm' or 'cm',
+                        offset = { x = 0, y = (G.STATE == G.STATES.TAROT_PACK or G.STATE == G.STATES.SPECTRAL_PACK or G.STATE == G.STATES.SMODS_BOOSTER_OPENED) and -0.2 or 0 },
+                        silent = true
+                    })
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.06 * G.SETTINGS.GAMESPEED,
+                        blockable = false,
+                        blocking = false,
+                        func = function()
+                            play_sound('tarot2', 0.76, 0.4)
+                            return true
+                        end
+                    }))
+                    play_sound('tarot2', 1, 0.4)
+                    card:juice_up(0.3, 0.5)
+                    return true
+                end
+            }))
+        end
+    end,
+    can_use = function(self, card)
+        return G.hand and #G.hand.highlighted <= card.ability.extra.max_highlighted and #G.hand.highlighted > 0
+            and not SMODS.has_no_rank(G.hand.highlighted[1]) and not G.hand.highlighted[1].edition
     end
 }
