@@ -644,7 +644,16 @@ return {
                         "{C:dark_edition}Negative Tag"
                     }
                 }
-            }
+            },
+            c_nancy_siphon = {
+                name = "Siphon",
+                text = {
+                    "{C:red}Strip {C:dark_edition}Edition{} from",
+                    "{C:attention}leftmost{} Joker",
+                    "and apply it to all",
+                    "cards held {C:attention}in hand"
+                }
+            },
         },
         Stake = {
             stake_nancy_emerald = {

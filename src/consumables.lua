@@ -458,7 +458,6 @@ SMODS.Consumable {
 SMODS.Consumable {
     key = "comet",
     set = "Planet",
-    cost = 3,
     discovered = false,
     pos = { x = 0, y = 2 },
     atlas = "consumables",
@@ -524,7 +523,6 @@ SMODS.Consumable {
 SMODS.Consumable {
     key = "asteroid",
     set = "Planet",
-    cost = 3,
     discovered = false,
     pos = { x = 1, y = 2 },
     atlas = "consumables",
@@ -639,5 +637,66 @@ SMODS.Consumable {
     can_use = function(self, card)
         return G.hand and #G.hand.highlighted <= card.ability.extra.max_highlighted and #G.hand.highlighted > 0
             and not SMODS.has_no_rank(G.hand.highlighted[1]) and not G.hand.highlighted[1].edition
+    end
+}
+
+-- Siphon
+SMODS.Consumable {
+    key = 'siphon',
+    set = 'Spectral',
+    discovered = false,
+    atlas = "consumables",
+    pos = { x = 3, y = 1 },
+    use = function(self, card, area, copier)
+        local edition = G.jokers.cards[1].edition.key
+        local targets = {}
+        for _, _card in ipairs(G.hand.cards or {}) do
+            if not _card.edition then
+                targets[#targets+1] = _card
+            end
+        end
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
+            func = function()
+                play_sound('glass'..math.random(1, 6), math.random()*0.2 + 0.9,0.5)
+                play_sound('generic1', math.random()*0.2 + 0.9,0.5)
+                card:juice_up(0.3, 0.5)
+                G.jokers.cards[1]:set_edition(nil, true)
+                return true
+            end
+        }))
+        delay(0.6)
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
+            func = function()
+                --
+                local sound, per, vol = 'gold_seal', 1.2, 0.4
+                if edition == 'e_foil' then sound, per, vol = 'foil1', 1.2, 0.4 end
+                if edition == 'e_holo' then sound, per, vol = 'holo1', 1.2*1.58, 0.4 end
+                if edition == 'e_polychrome' then sound, per, vol = 'polychrome1', 1.2, 0.7 end
+                --
+                if edition == 'e_negative' then NegaNancy.makenegatives(targets) else
+                    for _, _card in ipairs(targets) do
+                        _card:juice_up()
+                        _card:set_edition(edition, true, true)
+                    end
+                    play_sound(sound, per, vol)
+                end
+                return true
+            end
+        }))
+        delay(0.6)
+    end,
+    can_use = function(self, card)
+        if G.jokers and #G.jokers.cards > 0 and G.jokers.cards[1].edition then
+            for _, _card in ipairs(G.hand.cards or {}) do
+                if not _card.edition then
+                    return true
+                end
+            end
+        end
+        return false
     end
 }
