@@ -766,16 +766,16 @@ return {
                     "are {C:attention}always{} drawn first"
                 }
             },
-            v_nancy_editions1 = {
-                name = "Editions1",
+            v_nancy_moshpit = {
+                name = "Mosh Pit",
                 text = {
                     "{C:enhanced}Editions{} on cards",
                     "held {C:attention}in hand{} are",
                     "added to {C:blue}score"
                 }
             },
-            v_nancy_editions2 = {
-                name = "Editions2",
+            v_nancy_backstage = {
+                name = "Backstage Pass",
                 text = {
                     "{C:red}Discarded {C:enhanced}Editioned{} cards",
                     "are drawn {C:attention}back to hand",
@@ -829,6 +829,7 @@ return {
         },
         collabs={},
         dictionary = {
+            nancy_moshpit_scored = "Scored!",
             nancy_sinker_in = " in ",
             nancy_sinker_nocard = "No card",
             nancy_sinker_norank = "No rank",

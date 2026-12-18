@@ -61,9 +61,9 @@ SMODS.Voucher {
 
 ----- UPDATE 1 -----
 
--- Editions1
+-- Mosh Pit
 SMODS.Voucher {
-    key = 'editions1',
+    key = 'moshpit',
     atlas = 'vouchers',
     pos = { x = 0, y = 1 },
     discovered = false,
@@ -74,39 +74,52 @@ SMODS.Voucher {
     end,
     calculate = function(self, card, context)
         if context.individual and not context.end_of_round and context.cardarea == G.hand and context.other_card.edition then
-            local effects = {}
+            local message = 'none'
+            local effects = { remove_default_message = true, message = message, colour = G.C.DARK_EDITION, sound = 'foil2', volume = 0.3, pitch = 0.8+(0.9 + 0.2*math.random())*0.2 }
+            -- Look for vanilla editions
             for effect, value in pairs(context.other_card.edition) do
-                if NegaNancy.isintable(SMODS.scoring_parameter_keys, effect) then
-                    effects[effect] = value
+                if effect == 'foil' then
+                    effects['chips'] = context.other_card.edition.chips
+                    message = localize{type = 'variable', key = context.other_card.edition.chips > 0 and 'a_chips' or 'a_chips_minus', vars = {math.abs(context.other_card.edition.chips)}}
+                    break
+                elseif effect == 'holo' then
+                    effects['mult'] = context.other_card.edition.mult
+                    message = localize{type = 'variable', key = context.other_card.edition.mult > 0 and 'a_mult' or 'a_mult_minus', vars = {math.abs(context.other_card.edition.mult)}}
+                    break
+                elseif effect == 'polychrome' then
+                    effects['xmult'] = context.other_card.edition.x_mult
+                    message = localize{type = 'variable', key = context.other_card.edition.x_mult > 0 and 'a_xmult' or 'a_xmult_minus', vars = {math.abs(context.other_card.edition.x_mult)}}
+                    break
                 end
             end
-            if next(effects) then
-                return effects
+            -- Failsafe message for potential other editions
+            if message == 'none' then
+                for effect, value in pairs(context.other_card.edition) do
+                    if NegaNancy.isintable(SMODS.scoring_parameter_keys, effect) then
+                        effects[effect] = value
+                        message = localize('nancy_moshpit_scored')
+                    end
+                end
+            end
+            effects['message'] = message
+            -- Score if effects contains something to score
+            for effect, value in pairs(effects) do
+                if NegaNancy.isintable(SMODS.scoring_parameter_keys, effect) then
+                    return effects
+                end
             end
         end
     end
 }
 
--- Editions2
+-- Backstage Pass
 SMODS.Voucher {
-    key = 'editions2',
+    key = 'backstage',
     atlas = 'vouchers',
     pos = { x = 1, y = 1 },
     discovered = false,
-    requires = { 'v_nancy_editions1' },
+    requires = { 'v_nancy_moshpit' },
     calculate = function(self, card, context)
-        --[[
-        if context.before and G.GAME.current_round.hands_left == 0 then
-            local play_count = #G.discard
-            local it = 1
-            for _, _card in ipairs(G.discard) do
-                if _card.edition then
-                    print('yay')
-                    draw_card(G.discard, G.hand, it*100/play_count, 'up', false, _card)
-                    it = it + 1
-                end
-            end
-        end
-        ]]--
+        
     end
 }
