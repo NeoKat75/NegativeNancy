@@ -765,6 +765,22 @@ return {
                     "{C:dark_edition}Negative{} cards in {C:attention}deck",
                     "are {C:attention}always{} drawn first"
                 }
+            },
+            v_nancy_editions1 = {
+                name = "Editions1",
+                text = {
+                    "{C:enhanced}Editions{} on cards",
+                    "held {C:attention}in hand{} are",
+                    "added to {C:blue}score"
+                }
+            },
+            v_nancy_editions2 = {
+                name = "Editions2",
+                text = {
+                    "{C:red}Discarded {C:enhanced}Editioned{} cards",
+                    "are drawn {C:attention}back to hand",
+                    "on {C:attention}final hand{} of round"
+                }
             }
         }
     },
