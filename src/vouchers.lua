@@ -120,6 +120,27 @@ SMODS.Voucher {
     discovered = false,
     requires = { 'v_nancy_moshpit' },
     calculate = function(self, card, context)
-        
+        if context.discard and context.other_card.edition then
+            context.other_card.ability.nancy_discarded = true
+        end
+        if context.press_play and G.GAME.current_round.hands_left == 1 then
+            local targets = {}
+            for _, _card in ipairs(G.discard.cards) do
+                if _card.ability.nancy_discarded then
+                    targets[#targets+1] = _card
+                end
+            end
+            if next(targets) then
+                local hand_count = #targets
+                for i=1, hand_count do
+                    draw_card(G.discard, G.hand, i*100/hand_count, 'up', true, targets[i], 0.07)
+                end
+            end
+        end
+        if context.end_of_round and context.main_eval and not context.game_over then
+            for _, _card in ipairs(G.playing_cards) do
+                _card.ability.nancy_discarded = nil
+            end
+        end
     end
 }
