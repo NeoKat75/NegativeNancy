@@ -667,36 +667,32 @@ SMODS.Consumable {
             end
         }))
         delay(0.6)
-        G.E_MANAGER:add_event(Event({
-            trigger = 'after',
-            delay = 0.4,
-            func = function()
-                --
-                local sound, per, vol = 'gold_seal', 1.2, 0.4
-                if edition == 'e_foil' then sound, per, vol = 'foil1', 1.2, 0.4 end
-                if edition == 'e_holo' then sound, per, vol = 'holo1', 1.2*1.58, 0.4 end
-                if edition == 'e_polychrome' then sound, per, vol = 'polychrome1', 1.2, 0.7 end
-                --
-                if edition == 'e_negative' then NegaNancy.makenegatives(targets) else
-                    for _, _card in ipairs(targets) do
-                        _card:juice_up()
-                        _card:set_edition(edition, true, true)
+        if next(targets) then
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.4,
+                func = function()
+                    --
+                    local sound, per, vol = 'gold_seal', 1.2, 0.4
+                    if edition == 'e_foil' then sound, per, vol = 'foil1', 1.2, 0.4 end
+                    if edition == 'e_holo' then sound, per, vol = 'holo1', 1.2*1.58, 0.4 end
+                    if edition == 'e_polychrome' then sound, per, vol = 'polychrome1', 1.2, 0.7 end
+                    --
+                    if edition == 'e_negative' then NegaNancy.makenegatives(targets) else
+                        for _, _card in ipairs(targets) do
+                            _card:juice_up()
+                            _card:set_edition(edition, true, true)
+                        end
+                        play_sound(sound, per, vol)
                     end
-                    play_sound(sound, per, vol)
-                end
-                return true
-            end
-        }))
-        delay(0.6)
-    end,
-    can_use = function(self, card)
-        if G.jokers and #G.jokers.cards > 0 and G.jokers.cards[1].edition then
-            for _, _card in ipairs(G.hand.cards or {}) do
-                if not _card.edition then
                     return true
                 end
-            end
+            }))
+            delay(0.6)
         end
+    end,
+    can_use = function(self, card)
+        if G.jokers and #G.jokers.cards > 0 and G.jokers.cards[1].edition then return true end
         return false
     end
 }
